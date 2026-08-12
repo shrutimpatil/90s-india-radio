@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --color-accent: oklch(0.82 0.16 74);
+  --color-accent-deep: oklch(0.68 0.17 55);
+  --color-ink: oklch(0.19 0.018 60);
+  --font-sans: Arial, Helvetica, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  background: #13100c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #13100c;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hero-bg {
+  background-image: url("/bg/scene-wide.png");
+}
+
+@media (orientation: portrait) {
+  .hero-bg {
+    background-image: url("/bg/scene-tall.png");
+  }
+}
+
+.grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.75'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+.vinyl-spin {
+  background:
+    radial-gradient(circle at center, transparent 0 14%, rgba(255,255,255,.08) 14.5% 15.5%, transparent 16% 34%, rgba(255,255,255,.055) 34.5% 35.5%, transparent 36% 55%, rgba(255,255,255,.045) 55.5% 56.5%, transparent 57%),
+    radial-gradient(circle at 38% 30%, #2d2a26 0, #141210 38%, #050505 72%);
+  animation: spin 8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.clock-colon {
+  animation: blink 1s steps(1, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vinyl-spin,
+  .clock-colon {
+    animation: none;
+  }
+}
